@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   overlay.addEventListener('click', closeMobile);
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobile));
 
-  // SCROLL REVEAL
+  // SCROLL REVEAL — add .visible when element enters viewport
   const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -33,8 +33,19 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
   revealEls.forEach(el => revealObs.observe(el));
+
+  // Fallback: force visible any elements already in viewport after loader
+  setTimeout(() => {
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('visible');
+        revealObs.unobserve(el);
+      }
+    });
+  }, 2500);
 
   // SECTION TITLE LINE DRAW
   const secTitles = document.querySelectorAll('.sec-title');

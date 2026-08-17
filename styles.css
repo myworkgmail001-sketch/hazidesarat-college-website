@@ -275,7 +275,9 @@ ul{list-style:none}
 .reveal-scale{opacity:0;transform:scale(.9);transition:opacity .6s ease,transform .6s ease}
 .reveal-scale.visible{opacity:1;transform:scale(1)}
 
-/* Stagger children */
+/* Stagger children — hidden by default, shown when parent gets .visible */
+.stagger-children>*{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.stagger-children.visible>*{opacity:1;transform:translateY(0)}
 .stagger-children.visible>*:nth-child(1){transition-delay:.05s}
 .stagger-children.visible>*:nth-child(2){transition-delay:.1s}
 .stagger-children.visible>*:nth-child(3){transition-delay:.15s}
@@ -293,7 +295,6 @@ ul{list-style:none}
 .stagger-children.visible>*:nth-child(15){transition-delay:.75s}
 .stagger-children.visible>*:nth-child(16){transition-delay:.8s}
 .stagger-children.visible>*:nth-child(17){transition-delay:.85s}
-.stagger-children>*{transition:opacity .5s ease,transform .5s ease;opacity:0;transform:translateY(20px)}
 
 /* Magnetic button effect */
 .btn-magnetic{position:relative;transition:all .3s cubic-bezier(.4,0,.2,1)}
