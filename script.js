@@ -24,17 +24,29 @@ document.addEventListener('DOMContentLoaded', () => {
   overlay.addEventListener('click', closeMobile);
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobile));
 
-  // SCROLL REVEAL
-  const reveals = document.querySelectorAll('.reveal');
+  // SCROLL REVEAL - all reveal classes
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
   const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        entry.target.classList.add('visible');
         revealObs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-  reveals.forEach(el => revealObs.observe(el));
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // SECTION TITLE LINE DRAW
+  const secTitles = document.querySelectorAll('.sec-title');
+  const titleObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('line-drawn');
+        titleObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  secTitles.forEach(el => titleObs.observe(el));
 
   // COUNTERS
   const statNums = document.querySelectorAll('.hs-num');
@@ -44,15 +56,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (entry.isIntersecting && !countersStarted) {
         countersStarted = true;
         statNums.forEach(num => {
+          num.classList.add('counting');
           const target = parseInt(num.getAttribute('data-count'));
-          const dur = 1800;
-          const step = target / (dur / 16);
-          let cur = 0;
-          const t = setInterval(() => {
-            cur += step;
-            if (cur >= target) { cur = target; clearInterval(t); }
-            num.textContent = Math.floor(cur);
-          }, 16);
+          const dur = 2000;
+          const startTime = performance.now();
+          function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+          function animate(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / dur, 1);
+            const easedProgress = easeOutExpo(progress);
+            num.textContent = Math.floor(easedProgress * target);
+            if (progress < 1) requestAnimationFrame(animate);
+            else { num.textContent = target; num.classList.remove('counting'); }
+          }
+          requestAnimationFrame(animate);
         });
         counterObs.unobserve(entry.target);
       }
@@ -74,5 +91,52 @@ document.addEventListener('DOMContentLoaded', () => {
   const btt = document.getElementById('btt');
   window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 500));
   btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // PARALLAX - subtle image movement on scroll
+  const parallaxItems = document.querySelectorAll('.parallax-wrap');
+  function updateParallax() {
+    parallaxItems.forEach(wrap => {
+      const speed = parseFloat(wrap.getAttribute('data-speed')) || 0.03;
+      const rect = wrap.getBoundingClientRect();
+      const img = wrap.querySelector('.parallax-img');
+      if (!img) return;
+      const offset = (rect.top - window.innerHeight / 2) * speed;
+      img.style.transform = `translateY(${offset}px) scale(1.1)`;
+    });
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(updateParallax));
+  updateParallax();
+
+  // TILT CARDS - subtle 3D tilt on mouse move
+  const tiltCards = document.querySelectorAll('.tilt-card');
+  tiltCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -3;
+      const rotateY = ((x - centerX) / centerX) * 3;
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  // MAGNETIC BUTTONS - cursor follow effect
+  const magneticBtns = document.querySelectorAll('.btn-magnetic');
+  magneticBtns.forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'translate(0,0)';
+    });
+  });
 
 });
