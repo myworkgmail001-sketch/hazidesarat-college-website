@@ -3,181 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sundarban Hazi Desarat College - Est. 1961. NAAC Accredited B++ under University of Calcutta.">
-  <title>SHDC | Sundarban Hazi Desarat College</title>
+  <meta name="description" content="Sundarban Hazi Desarat College - Where the Sundarbans meets knowledge. NAAC B++ accredited, Est. 1961.">
+  <title>SHDC — Roots of Knowledge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Cursor follower -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">SHDC</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p>Where the Sundarbans meets knowledge</p>
+    </div>
+  </div>
+
+  <!-- Nav -->
   <nav class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="#home" class="logo">
-        <div class="logo-mark">SHDC</div>
-        <div class="logo-text">
-          <strong>Sundarban Hazi Desarat College</strong>
-          <span>Est. 1961 &middot; NAAC B++</span>
+    <div class="nav-inner container">
+      <a href="#home" class="nav-logo">
+        <div class="nav-logo-mark">S</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Sundarban Hazi Desarat</span>
+          <span class="nav-logo-sub">College &middot; Est. 1961</span>
         </div>
       </a>
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#departments">Departments</a>
-        <a href="#facilities">Campus</a>
-        <a href="#notices">Notices</a>
-        <a href="#contact">Contact</a>
+      <div class="nav-center" id="navCenter">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#story" class="nav-link">Our Story</a>
+        <a href="#departments" class="nav-link">Departments</a>
+        <a href="#campus" class="nav-link">Campus</a>
+        <a href="#notices" class="nav-link">Updates</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </div>
-      <a href="https://wbcap.in/" class="nav-cta" target="_blank" rel="noopener">Apply Now</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
+      <a href="https://wbcap.in/" class="nav-cta magnetic" target="_blank" rel="noopener">
+        <span>Apply Now</span>
+        <span class="material-symbols-rounded">arrow_outward</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span>
       </button>
     </div>
   </nav>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-menu-header">
-      <div class="logo-mark">SHDC</div>
-      <button class="mobile-close" id="mobileClose">&times;</button>
-    </div>
-    <div class="mobile-menu-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#departments">Departments</a>
-      <a href="#facilities">Campus</a>
-      <a href="#notices">Notices</a>
-      <a href="#contact">Contact</a>
-      <a href="https://wbcap.in/" class="mobile-cta" target="_blank" rel="noopener">Apply for Admission</a>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-bg"></div>
+    <div class="mobile-nav-content">
+      <a href="#home" class="mobile-nav-link" data-i="01">Home</a>
+      <a href="#story" class="mobile-nav-link" data-i="02">Our Story</a>
+      <a href="#departments" class="mobile-nav-link" data-i="03">Departments</a>
+      <a href="#campus" class="mobile-nav-link" data-i="04">Campus</a>
+      <a href="#notices" class="mobile-nav-link" data-i="05">Updates</a>
+      <a href="#contact" class="mobile-nav-link" data-i="06">Contact</a>
+      <a href="https://wbcap.in/" class="mobile-nav-cta" target="_blank" rel="noopener">Apply for Admission 2025-26</a>
     </div>
   </div>
-  <div class="mobile-overlay" id="mobileOverlay"></div>
 
   <!-- Hero -->
   <section class="hero" id="home">
     <div class="hero-bg">
-      <div class="hero-gradient"></div>
-      <div class="hero-dots"></div>
+      <div class="hero-gradient-1"></div>
+      <div class="hero-gradient-2"></div>
+      <div class="hero-mesh"></div>
+      <div class="hero-lines">
+        <div class="h-line"></div><div class="h-line"></div><div class="h-line"></div>
+        <div class="v-line"></div><div class="v-line"></div><div class="v-line"></div>
+      </div>
+      <div class="hero-floating">
+        <div class="float-shape fs-1"></div>
+        <div class="float-shape fs-2"></div>
+        <div class="float-shape fs-3"></div>
+      </div>
     </div>
     <div class="container hero-content">
-      <div class="hero-badge">NAAC Accredited Grade B++ &middot; Second Cycle</div>
-      <h1>Where Knowledge<br>Meets the <span class="highlight">Sundarbans</span></h1>
-      <p>A premier general degree college under the University of Calcutta, shaping futures since 1961 with quality education, research, and community engagement.</p>
-      <div class="hero-actions">
-        <a href="https://wbcap.in/" class="btn btn-gold" target="_blank" rel="noopener">
-          <span class="material-symbols-rounded">school</span>
-          Admission 2025-26
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        NAAC Accredited Grade B++ &middot; University of Calcutta
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line reveal-up"><span>Roots of</span></span>
+        <span class="title-line reveal-up"><span class="title-accent">Knowledge</span></span>
+      </h1>
+      <p class="hero-desc reveal-up">In the heart of the Sundarbans, where mangrove roots grip the earth with resilience, we nurture minds that shape the future. Six decades of academic excellence, research, and community engagement.</p>
+      <div class="hero-actions reveal-up">
+        <a href="https://wbcap.in/" class="btn btn-primary magnetic" target="_blank" rel="noopener">
+          <span>Start Your Journey</span>
+          <span class="material-symbols-rounded">arrow_outward</span>
         </a>
-        <a href="#about" class="btn btn-glass">
-          Explore Campus
-          <span class="material-symbols-rounded">arrow_forward</span>
+        <a href="#story" class="btn btn-ghost magnetic">
+          <span>Discover SHDC</span>
+          <span class="material-symbols-rounded">arrow_downward</span>
         </a>
       </div>
-      <div class="hero-stats">
+      <div class="hero-scroll reveal-up">
+        <div class="scroll-line"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </div>
+    <div class="hero-stats-bar">
+      <div class="container hero-stats-inner">
         <div class="hero-stat">
-          <strong>64+</strong>
-          <span>Years</span>
+          <span class="stat-num" data-count="64">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-text">Years of Legacy</span>
         </div>
         <div class="hero-stat-divider"></div>
         <div class="hero-stat">
-          <strong>17</strong>
-          <span>Departments</span>
+          <span class="stat-num" data-count="17">0</span>
+          <span class="stat-text">Departments</span>
         </div>
         <div class="hero-stat-divider"></div>
         <div class="hero-stat">
-          <strong>3000+</strong>
-          <span>Students</span>
+          <span class="stat-num" data-count="3000">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-text">Students</span>
         </div>
         <div class="hero-stat-divider"></div>
         <div class="hero-stat">
-          <strong>120+</strong>
-          <span>Faculty</span>
+          <span class="stat-num" data-count="120">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-text">Faculty Members</span>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span>Admission Open 2025-26</span>
+      <span class="marquee-dot"></span>
+      <span>NAAC B++ Accredited</span>
+      <span class="marquee-dot"></span>
+      <span>University of Calcutta</span>
+      <span class="marquee-dot"></span>
+      <span>17 Departments</span>
+      <span class="marquee-dot"></span>
+      <span>Sundarbans Heritage</span>
+      <span class="marquee-dot"></span>
+      <span>Admission Open 2025-26</span>
+      <span class="marquee-dot"></span>
+      <span>NAAC B++ Accredited</span>
+      <span class="marquee-dot"></span>
+      <span>University of Calcutta</span>
+      <span class="marquee-dot"></span>
+      <span>17 Departments</span>
+      <span class="marquee-dot"></span>
+      <span>Sundarbans Heritage</span>
+      <span class="marquee-dot"></span>
+    </div>
+  </div>
 
   <!-- Quick Access -->
-  <section class="quick">
+  <section class="quick-access">
     <div class="container">
       <div class="quick-grid">
-        <a href="https://wbcap.in/" class="quick-card" target="_blank" rel="noopener">
-          <span class="material-symbols-rounded">app_registration</span>
-          <strong>Admission</strong>
-          <span class="quick-arrow">&rarr;</span>
+        <a href="https://wbcap.in/" class="qa-card reveal-up" target="_blank" rel="noopener" style="--delay:0">
+          <div class="qa-icon"><span class="material-symbols-rounded">app_registration</span></div>
+          <div class="qa-info"><h4>Admission</h4><p>Apply for 2025-26</p></div>
+          <span class="material-symbols-rounded qa-arrow">arrow_upward_alt</span>
         </a>
-        <a href="https://hazidesaratcollege.ac.in/exam_online/" class="quick-card" target="_blank" rel="noopener">
-          <span class="material-symbols-rounded">edit_note</span>
-          <strong>Exam Portal</strong>
-          <span class="quick-arrow">&rarr;</span>
+        <a href="https://hazidesaratcollege.ac.in/exam_online/" class="qa-card reveal-up" target="_blank" rel="noopener" style="--delay:1">
+          <div class="qa-icon"><span class="material-symbols-rounded">edit_note</span></div>
+          <div class="qa-info"><h4>Exam Portal</h4><p>Results & Schedules</p></div>
+          <span class="material-symbols-rounded qa-arrow">arrow_upward_alt</span>
         </a>
-        <a href="https://hazidesaratcollege.ac.in/grievance/" class="quick-card" target="_blank" rel="noopener">
-          <span class="material-symbols-rounded">support_agent</span>
-          <strong>Grievance</strong>
-          <span class="quick-arrow">&rarr;</span>
+        <a href="https://hazidesaratcollege.ac.in/grievance/" class="qa-card reveal-up" target="_blank" rel="noopener" style="--delay:2">
+          <div class="qa-icon"><span class="material-symbols-rounded">support_agent</span></div>
+          <div class="qa-info"><h4>Grievance</h4><p>Register complaints</p></div>
+          <span class="material-symbols-rounded qa-arrow">arrow_upward_alt</span>
         </a>
-        <a href="https://hazidesaratcollege.ac.in/eshikshak/" class="quick-card" target="_blank" rel="noopener">
-          <span class="material-symbols-rounded">menu_book</span>
-          <strong>LMS</strong>
-          <span class="quick-arrow">&rarr;</span>
+        <a href="https://hazidesaratcollege.ac.in/eshikshak/" class="qa-card reveal-up" target="_blank" rel="noopener" style="--delay:3">
+          <div class="qa-icon"><span class="material-symbols-rounded">menu_book</span></div>
+          <div class="qa-info"><h4>LMS</h4><p>Learning portal</p></div>
+          <span class="material-symbols-rounded qa-arrow">arrow_upward_alt</span>
         </a>
-        <a href="https://hazidesaratcollege.ac.in/pages/nirf" class="quick-card" target="_blank" rel="noopener">
-          <span class="material-symbols-rounded">analytics</span>
-          <strong>NIRF</strong>
-          <span class="quick-arrow">&rarr;</span>
+        <a href="https://hazidesaratcollege.ac.in/pages/nirf" class="qa-card reveal-up" target="_blank" rel="noopener" style="--delay:4">
+          <div class="qa-icon"><span class="material-symbols-rounded">analytics</span></div>
+          <div class="qa-info"><h4>NIRF</h4><p>Ranking profile</p></div>
+          <span class="material-symbols-rounded qa-arrow">arrow_upward_alt</span>
         </a>
-        <a href="https://hazidesaratcollege.ac.in/shdc_spm/students.php" class="quick-card" target="_blank" rel="noopener">
-          <span class="material-symbols-rounded">badge</span>
-          <strong>Student Portal</strong>
-          <span class="quick-arrow">&rarr;</span>
+        <a href="https://hazidesaratcollege.ac.in/shdc_spm/students.php" class="qa-card reveal-up" target="_blank" rel="noopener" style="--delay:5">
+          <div class="qa-icon"><span class="material-symbols-rounded">badge</span></div>
+          <div class="qa-info"><h4>Student Portal</h4><p>Profile & mapping</p></div>
+          <span class="material-symbols-rounded qa-arrow">arrow_upward_alt</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section class="about" id="about">
+  <!-- Story Section -->
+  <section class="story" id="story">
     <div class="container">
-      <div class="about-header">
-        <span class="tag">About Us</span>
-        <h2>Over six decades of<br>academic excellence</h2>
-        <p>Recognized under sections 2(f) and 12B of the UGC Act, the college strives to create and sustain an educational ecology by ensuring holistic education aimed at fostering knowledge, skills and ethical qualities.</p>
+      <div class="story-grid">
+        <div class="story-left">
+          <span class="section-tag reveal-up">Our Story</span>
+          <h2 class="story-heading reveal-up">Born from the <em>Sundarbans</em>, built for the <em>future</em></h2>
+          <p class="story-text reveal-up">Established in 1961 with a humble tile-roofed building, Sundarban Hazi Desarat College has grown into a vibrant institution of learning recognized under sections 2(f) and 12B of the UGC Act, and accredited by NAAC with grade B++.</p>
+          <p class="story-text reveal-up">Like the mangrove roots that hold the Sundarbans together against every storm, our commitment to quality education, research, and community engagement has only strengthened over six decades.</p>
+          <a href="https://hazidesaratcollege.ac.in/pages/college-at-a-glance" class="link-explore magnetic reveal-up" target="_blank" rel="noopener">
+            <span>Explore our legacy</span>
+            <div class="link-explore-circle">
+              <span class="material-symbols-rounded">arrow_outward</span>
+            </div>
+          </a>
+        </div>
+        <div class="story-right">
+          <div class="story-image reveal-up">
+            <img src="https://hazidesaratcollege.ac.in/uploads/1694772405_WhatsAppImage2023-09-14at21.30.59.jpeg" alt="Sundarban Hazi Desarat College Campus" loading="lazy">
+            <div class="story-image-badge">
+              <span>Est.<br>1961</span>
+            </div>
+          </div>
+          <div class="story-vision-card reveal-up">
+            <div class="svc-icon"><span class="material-symbols-rounded">visibility</span></div>
+            <h4>Vision</h4>
+            <p>Empowering students with knowledge, skills and moral direction through curricular and co-curricular activities to excel in life.</p>
+          </div>
+          <div class="story-mission-card reveal-up">
+            <div class="svc-icon"><span class="material-symbols-rounded">flag</span></div>
+            <h4>Mission</h4>
+            <p>Inclusive education, environmental stewardship, community engagement, and holistic development.</p>
+          </div>
+        </div>
       </div>
-      <div class="about-cards">
-        <div class="about-card">
-          <div class="about-card-icon">
-            <span class="material-symbols-rounded">visibility</span>
+    </div>
+  </section>
+
+  <!-- Principal -->
+  <section class="principal-section">
+    <div class="container">
+      <div class="principal-card reveal-up">
+        <div class="principal-left">
+          <div class="principal-img-wrap">
+            <img src="https://hazidesaratcollege.ac.in/uploads/1675928789_IMG-20211022-WA00011.jpg" alt="Dr. Tarun Mandal" loading="lazy">
           </div>
-          <h3>Vision</h3>
-          <p>To be a premier educational institution in the Sundarbans, empowering students with knowledge, skills and moral direction through curricular and co-curricular activities.</p>
-        </div>
-        <div class="about-card">
-          <div class="about-card-icon">
-            <span class="material-symbols-rounded">flag</span>
+          <div class="principal-quote">
+            <span class="material-symbols-rounded">format_quote</span>
           </div>
-          <h3>Mission</h3>
-          <p>To provide inclusive education, foster environmental stewardship, engage with communities, and promote holistic development through academic excellence and social responsibility.</p>
         </div>
-        <div class="about-card">
-          <div class="about-card-icon">
-            <span class="material-symbols-rounded">eco</span>
-          </div>
-          <h3>Sustainability</h3>
-          <p>Integrating sustainability principles into education, research and campus operations, with solar panels, rainwater harvesting, and green campus initiatives.</p>
-        </div>
-      </div>
-      <div class="principal-block">
-        <div class="principal-img">
-          <img src="https://hazidesaratcollege.ac.in/uploads/1675928789_IMG-20211022-WA00011.jpg" alt="Dr. Tarun Mandal - Principal" loading="lazy">
-        </div>
-        <div class="principal-text">
-          <span class="tag">Principal's Desk</span>
+        <div class="principal-right">
+          <span class="section-tag">Principal's Desk</span>
           <h3>Dr. Tarun Mandal</h3>
-          <p>Located in the outlying area of the Sundarbans, our college has traversed a remarkable journey for over six decades. Despite geographical and infrastructural challenges, we have grown into a vibrant institution of learning dedicated to holistic education.</p>
-          <a href="https://hazidesaratcollege.ac.in/pages/principals-desk" target="_blank" rel="noopener" class="link-arrow">Read Full Message <span class="material-symbols-rounded">arrow_forward</span></a>
+          <blockquote>Despite geographical challenges and infrastructural constraints, our college has traversed a remarkable journey for over six decades, growing from a humble beginning into a vibrant institution dedicated to holistic education and academic excellence.</blockquote>
+          <a href="https://hazidesaratcollege.ac.in/pages/principals-desk" class="link-explore magnetic" target="_blank" rel="noopener">
+            <span>Read full message</span>
+            <div class="link-explore-circle">
+              <span class="material-symbols-rounded">arrow_outward</span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
@@ -186,79 +269,120 @@
   <!-- Departments -->
   <section class="departments" id="departments">
     <div class="container">
-      <div class="section-header">
-        <span class="tag">Departments</span>
-        <h2>17 departments, endless possibilities</h2>
+      <div class="dept-header">
+        <div class="dept-header-left">
+          <span class="section-tag reveal-up">Departments</span>
+          <h2 class="reveal-up">Explore 17 departments</h2>
+        </div>
+        <p class="dept-header-desc reveal-up">From commerce to natural sciences, discover programs that shape your future.</p>
       </div>
-      <div class="dept-grid">
-        <a href="https://hazidesaratcollege.ac.in/department/5" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">storefront</span><strong>Commerce</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/6" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">trending_up</span><strong>Economics</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/2" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">translate</span><strong>Bengali</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/8" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">menu_book</span><strong>English</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/16" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">auto_stories</span><strong>Sanskrit</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/10" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">account_balance</span><strong>History</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/15" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">gavel</span><strong>Political Science</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/12" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">psychology</span><strong>Philosophy</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/7" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">co_present</span><strong>Education</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/11" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">calculate</span><strong>Mathematics</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/14" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">science</span><strong>Physics</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/4" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">biotech</span><strong>Chemistry</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/3" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">park</span><strong>Botany</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/17" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">bug_report</span><strong>Zoology</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/9" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">explore</span><strong>Geography</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/1" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">groups</span><strong>Anthropology</strong></a>
-        <a href="https://hazidesaratcollege.ac.in/department/13" target="_blank" rel="noopener" class="dept-card"><span class="material-symbols-rounded">fitness_center</span><strong>Physical Education</strong></a>
+      <div class="dept-marquee">
+        <div class="dept-marquee-inner">
+          <a href="https://hazidesaratcollege.ac.in/department/5" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">storefront</span>Commerce</a>
+          <a href="https://hazidesaratcollege.ac.in/department/6" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">trending_up</span>Economics</a>
+          <a href="https://hazidesaratcollege.ac.in/department/2" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">translate</span>Bengali</a>
+          <a href="https://hazidesaratcollege.ac.in/department/8" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">menu_book</span>English</a>
+          <a href="https://hazidesaratcollege.ac.in/department/16" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">auto_stories</span>Sanskrit</a>
+          <a href="https://hazidesaratcollege.ac.in/department/10" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">account_balance</span>History</a>
+          <a href="https://hazidesaratcollege.ac.in/department/15" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">gavel</span>Political Science</a>
+          <a href="https://hazidesaratcollege.ac.in/department/12" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">psychology</span>Philosophy</a>
+          <a href="https://hazidesaratcollege.ac.in/department/7" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">co_present</span>Education</a>
+          <a href="https://hazidesaratcollege.ac.in/department/11" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">calculate</span>Mathematics</a>
+          <a href="https://hazidesaratcollege.ac.in/department/14" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">science</span>Physics</a>
+          <a href="https://hazidesaratcollege.ac.in/department/4" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">biotech</span>Chemistry</a>
+          <a href="https://hazidesaratcollege.ac.in/department/3" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">park</span>Botany</a>
+          <a href="https://hazidesaratcollege.ac.in/department/17" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">bug_report</span>Zoology</a>
+          <a href="https://hazidesaratcollege.ac.in/department/9" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">explore</span>Geography</a>
+          <a href="https://hazidesaratcollege.ac.in/department/1" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">groups</span>Anthropology</a>
+          <a href="https://hazidesaratcollege.ac.in/department/13" target="_blank" class="dept-pill" rel="noopener"><span class="material-symbols-rounded">fitness_center</span>Physical Education</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Facilities -->
-  <section class="facilities" id="facilities">
+  <!-- Campus -->
+  <section class="campus" id="campus">
     <div class="container">
-      <div class="section-header">
-        <span class="tag">Campus Life</span>
-        <h2>Built for learning, designed for living</h2>
+      <div class="campus-header">
+        <span class="section-tag reveal-up">Campus Life</span>
+        <h2 class="reveal-up">Where learning meets nature</h2>
       </div>
-      <div class="fac-grid">
-        <div class="fac-card">
+      <div class="campus-grid">
+        <div class="campus-card cc-large reveal-up">
           <span class="material-symbols-rounded">local_library</span>
           <h4>Library</h4>
-          <p>Well-stocked library with digital resources and reading rooms</p>
+          <p>Well-stocked library with digital resources and dedicated reading spaces</p>
         </div>
-        <div class="fac-card">
+        <div class="campus-card reveal-up">
           <span class="material-symbols-rounded">science</span>
           <h4>Laboratories</h4>
-          <p>Fully equipped labs for Physics, Chemistry, Botany, Zoology</p>
+          <p>Fully equipped science labs</p>
         </div>
-        <div class="fac-card">
+        <div class="campus-card reveal-up">
           <span class="material-symbols-rounded">computer</span>
           <h4>Computer Center</h4>
-          <p>Modern computer labs with high-speed internet</p>
+          <p>High-speed internet lab</p>
         </div>
-        <div class="fac-card">
+        <div class="campus-card reveal-up">
           <span class="material-symbols-rounded">meeting_room</span>
           <h4>Hostel</h4>
-          <p>Comfortable residential facilities for outstation students</p>
+          <p>Comfortable residential facilities</p>
         </div>
-        <div class="fac-card">
+        <div class="campus-card reveal-up">
           <span class="material-symbols-rounded">podium</span>
           <h4>Auditorium</h4>
-          <p>Spacious hall for seminars, events and gatherings</p>
+          <p>Events and seminars hall</p>
         </div>
-        <div class="fac-card">
+        <div class="campus-card cc-wide reveal-up">
           <span class="material-symbols-rounded">wifi</span>
           <h4>Wi-Fi Campus</h4>
-          <p>Campus-wide internet for students and faculty</p>
+          <p>Campus-wide internet connectivity</p>
         </div>
-        <div class="fac-card">
+        <div class="campus-card reveal-up">
           <span class="material-symbols-rounded">fitness_center</span>
           <h4>Gymnasium</h4>
-          <p>Well-maintained fitness center and sports facilities</p>
+          <p>Fitness and sports facilities</p>
         </div>
-        <div class="fac-card">
+        <div class="campus-card reveal-up">
           <span class="material-symbols-rounded">solar_power</span>
           <h4>Solar Energy</h4>
-          <p>Green campus with solar panel installations</p>
+          <p>Green campus initiative</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <span class="section-tag reveal-up">Gallery</span>
+        <h2 class="reveal-up">Moments from campus</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item gi-tall reveal-up">
+          <img src="https://hazidesaratcollege.ac.in/uploads/1694772405_WhatsAppImage2023-09-14at21.30.59.jpeg" alt="Campus" loading="lazy">
+          <div class="gallery-overlay"><span>Campus View</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <img src="https://hazidesaratcollege.ac.in/uploads/1672839645_20221220_25450PMByGPSMapCamera.jpg" alt="NSS" loading="lazy">
+          <div class="gallery-overlay"><span>NSS Activities</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <img src="https://hazidesaratcollege.ac.in/uploads/1689248019_20220324_115851AMByGPSMapCamera.jpg" alt="Seminar" loading="lazy">
+          <div class="gallery-overlay"><span>Mangrove Seminar</span></div>
+        </div>
+        <div class="gallery-item gi-wide reveal-up">
+          <img src="https://hazidesaratcollege.ac.in/uploads/1689248206_AgriculturalTrainingProgramme2022.jpg" alt="Training" loading="lazy">
+          <div class="gallery-overlay"><span>Training Programme</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <img src="https://hazidesaratcollege.ac.in/uploads/1689249520_Sports.jpg" alt="Sports" loading="lazy">
+          <div class="gallery-overlay"><span>Sports</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <img src="https://hazidesaratcollege.ac.in/uploads/1689247657_SwacchhtaRally2022.jpg" alt="Rally" loading="lazy">
+          <div class="gallery-overlay"><span>Swachhata Rally</span></div>
         </div>
       </div>
     </div>
@@ -269,116 +393,95 @@
     <div class="container">
       <div class="notices-layout">
         <div class="notices-left">
-          <span class="tag">Latest Updates</span>
-          <h2>Notices & Announcements</h2>
-          <a href="https://hazidesaratcollege.ac.in/view_notice/" target="_blank" rel="noopener" class="link-arrow">View all notices <span class="material-symbols-rounded">arrow_forward</span></a>
+          <span class="section-tag reveal-up">Updates</span>
+          <h2 class="reveal-up">Latest notices</h2>
+          <a href="https://hazidesaratcollege.ac.in/view_notice/" class="link-explore magnetic reveal-up" target="_blank" rel="noopener">
+            <span>View all</span>
+            <div class="link-explore-circle"><span class="material-symbols-rounded">arrow_outward</span></div>
+          </a>
         </div>
         <div class="notices-right">
-          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/117" target="_blank" rel="noopener" class="notice-item">
-            <div class="notice-date"><span>12</span><small>Jun</small></div>
-            <div class="notice-body"><strong>Admission through Centralized Portal</strong><span>Notice regarding admission process</span></div>
-            <span class="material-symbols-rounded notice-icon">open_in_new</span>
+          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/117" class="notice-row reveal-up" target="_blank" rel="noopener">
+            <span class="notice-date">12 Jun</span>
+            <div class="notice-content"><strong>Admission through Centralized Portal</strong><span>Official notice for UG admission process</span></div>
+            <span class="material-symbols-rounded">arrow_outward</span>
           </a>
-          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/100" target="_blank" rel="noopener" class="notice-item">
-            <div class="notice-date"><span>30</span><small>Apr</small></div>
-            <div class="notice-body"><strong>University Notification - Class Suspension</strong><span>Suspension of UG & PG classes</span></div>
-            <span class="material-symbols-rounded notice-icon">open_in_new</span>
+          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/100" class="notice-row reveal-up" target="_blank" rel="noopener">
+            <span class="notice-date">30 Apr</span>
+            <div class="notice-content"><strong>University Notification - Class Suspension</strong><span>UG & PG classes suspended from 02-05 to 11-05</span></div>
+            <span class="material-symbols-rounded">arrow_outward</span>
           </a>
-          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/99" target="_blank" rel="noopener" class="notice-item">
-            <div class="notice-date"><span>05</span><small>Mar</small></div>
-            <div class="notice-body"><strong>E-Tender for DST-SERB Project</strong><span>Chemistry department procurement</span></div>
-            <span class="material-symbols-rounded notice-icon">open_in_new</span>
+          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/99" class="notice-row reveal-up" target="_blank" rel="noopener">
+            <span class="notice-date">05 Mar</span>
+            <div class="notice-content"><strong>E-Tender: DST-SERB Project</strong><span>Procurement for Chemistry department</span></div>
+            <span class="material-symbols-rounded">arrow_outward</span>
           </a>
-          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/98" target="_blank" rel="noopener" class="notice-item">
-            <div class="notice-date"><span>17</span><small>Feb</small></div>
-            <div class="notice-body"><strong>JRF Position - DST Project</strong><span>Addendum for employment advertisement</span></div>
-            <span class="material-symbols-rounded notice-icon">open_in_new</span>
+          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/98" class="notice-row reveal-up" target="_blank" rel="noopener">
+            <span class="notice-date">17 Feb</span>
+            <div class="notice-content"><strong>JRF Position - DST Project</strong><span>Addendum for employment advertisement</span></div>
+            <span class="material-symbols-rounded">arrow_outward</span>
           </a>
-          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/118" target="_blank" rel="noopener" class="notice-item">
-            <div class="notice-date"><span>08</span><small>Dec</small></div>
-            <div class="notice-body"><strong>E-Tender: Supply of Books</strong><span>Procurement of library books</span></div>
-            <span class="material-symbols-rounded notice-icon">open_in_new</span>
+          <a href="https://hazidesaratcollege.ac.in/site_viewfiledesc/Notice/118" class="notice-row reveal-up" target="_blank" rel="noopener">
+            <span class="notice-date">08 Dec</span>
+            <div class="notice-content"><strong>E-Tender: Supply of Books</strong><span>Library book procurement tender</span></div>
+            <span class="material-symbols-rounded">arrow_outward</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Gallery -->
-  <section class="gallery">
-    <div class="container">
-      <div class="section-header">
-        <span class="tag">Gallery</span>
-        <h2>Campus moments</h2>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-item gi-1">
-          <img src="https://hazidesaratcollege.ac.in/uploads/1694772405_WhatsAppImage2023-09-14at21.30.59.jpeg" alt="Campus view" loading="lazy">
-          <div class="gallery-tag">Campus View</div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://hazidesaratcollege.ac.in/uploads/1672839645_20221220_25450PMByGPSMapCamera.jpg" alt="NSS Volunteers" loading="lazy">
-          <div class="gallery-tag">NSS Activities</div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://hazidesaratcollege.ac.in/uploads/1689248019_20220324_115851AMByGPSMapCamera.jpg" alt="Seminar" loading="lazy">
-          <div class="gallery-tag">Mangrove Seminar</div>
-        </div>
-        <div class="gallery-item gi-2">
-          <img src="https://hazidesaratcollege.ac.in/uploads/1689248206_AgriculturalTrainingProgramme2022.jpg" alt="Training" loading="lazy">
-          <div class="gallery-tag">Agricultural Training</div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://hazidesaratcollege.ac.in/uploads/1689249520_Sports.jpg" alt="Sports" loading="lazy">
-          <div class="gallery-tag">Sports</div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://hazidesaratcollege.ac.in/uploads/1689247657_SwacchhtaRally2022.jpg" alt="Rally" loading="lazy">
-          <div class="gallery-tag">Swachhata Rally</div>
-        </div>
-      </div>
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="cta-bg">
+      <div class="cta-gradient-1"></div>
+      <div class="cta-gradient-2"></div>
+    </div>
+    <div class="container cta-content">
+      <h2 class="reveal-up">Ready to write your<br>next chapter?</h2>
+      <p class="reveal-up">Join 3000+ students in the heart of the Sundarbans. Applications for 2025-26 are now open.</p>
+      <a href="https://wbcap.in/" class="btn btn-primary btn-lg magnetic reveal-up" target="_blank" rel="noopener">
+        <span>Apply for Admission</span>
+        <span class="material-symbols-rounded">arrow_outward</span>
+      </a>
     </div>
   </section>
 
   <!-- Contact -->
   <section class="contact" id="contact">
     <div class="container">
-      <div class="contact-layout">
-        <div class="contact-info">
-          <span class="tag">Contact</span>
-          <h2>Get in touch</h2>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <span class="section-tag reveal-up">Contact</span>
+          <h2 class="reveal-up">Let's connect</h2>
           <div class="contact-items">
-            <div class="contact-row">
-              <span class="material-symbols-rounded">location_on</span>
-              <div><strong>Campus</strong><span>Pathankhali, Gosaba,<br>West Bengal 743611</span></div>
+            <div class="contact-row reveal-up">
+              <div class="cr-icon"><span class="material-symbols-rounded">location_on</span></div>
+              <div><strong>Campus Address</strong><span>Pathankhali, Gosaba,<br>West Bengal 743611</span></div>
             </div>
-            <div class="contact-row">
-              <span class="material-symbols-rounded">call</span>
+            <div class="contact-row reveal-up">
+              <div class="cr-icon"><span class="material-symbols-rounded">call</span></div>
               <div><strong>Phone</strong><a href="tel:+918670414797">+91 8670414797</a></div>
             </div>
-            <div class="contact-row">
-              <span class="material-symbols-rounded">mail</span>
+            <div class="contact-row reveal-up">
+              <div class="cr-icon"><span class="material-symbols-rounded">mail</span></div>
               <div><strong>Email</strong><a href="mailto:shdcollege1961@gmail.com">shdcollege1961@gmail.com</a></div>
             </div>
-            <div class="contact-row">
-              <span class="material-symbols-rounded">schedule</span>
-              <div><strong>Office Hours</strong><span>Mon - Sat: 10:00 AM - 5:00 PM</span></div>
+            <div class="contact-row reveal-up">
+              <div class="cr-icon"><span class="material-symbols-rounded">schedule</span></div>
+              <div><strong>Office Hours</strong><span>Mon - Sat: 10 AM - 5 PM</span></div>
             </div>
           </div>
-          <div class="social-links">
-            <a href="https://m.facebook.com/search/top?q=sundarban+hazi+desarat+college" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-            <a href="https://twitter.com/HaziDesarat" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="https://www.youtube.com/channel/UCWUZqCjQMVPq_FKaFPsarqw" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
+          <div class="social-row reveal-up">
+            <a href="https://m.facebook.com/search/top?q=sundarban+hazi+desarat+college" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://twitter.com/HaziDesarat" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.youtube.com/channel/UCWUZqCjQMVPq_FKaFPsarqw" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
           </div>
         </div>
-        <div class="contact-map">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.5!2d88.85!3d22.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDA5JzAwLjAiTiA4OMKwNTEnMDAuMCJF!5e0!3m2!1sen!2sin!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SHDC Location"></iframe>
+        <div class="contact-right reveal-up">
+          <div class="map-wrap">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.5!2d88.85!3d22.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDA5JzAwLjAiTiA4OMKwNTEnMDAuMCJF!5e0!3m2!1sen!2sin!4v1" width="100%" height="100%" style="border:0;border-radius:16px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SHDC Location"></iframe>
+          </div>
         </div>
       </div>
     </div>
@@ -386,37 +489,43 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="logo-mark">SHDC</div>
-        <p>Sundarban Hazi Desarat College<br>Est. 1961 &middot; University of Calcutta<br>NAAC Accredited B++</p>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="nav-logo-mark">S</div>
+            <div>
+              <strong>Sundarban Hazi Desarat College</strong>
+              <span>Est. 1961 &middot; University of Calcutta</span>
+            </div>
+          </div>
+          <p>NAAC Accredited with Grade B++. Shaping futures in the heart of the Sundarbans for over six decades.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="https://hazidesaratcollege.ac.in/pages/college-at-a-glance">About Us</a>
+          <a href="https://hazidesaratcollege.ac.in/pages/course">Courses</a>
+          <a href="https://hazidesaratcollege.ac.in/pages/faculty">Faculty</a>
+          <a href="https://hazidesaratcollege.ac.in/pages/gallery">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <a href="https://hazidesaratcollege.ac.in/exam_online/">Exam Portal</a>
+          <a href="https://hazidesaratcollege.ac.in/grievance/">Grievance</a>
+          <a href="https://hazidesaratcollege.ac.in/eshikshak/">LMS Portal</a>
+          <a href="https://hazidesaratcollege.ac.in/pages/nirf">NIRF</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">UGC</a>
+          <a href="http://naac.gov.in/" target="_blank" rel="noopener">NAAC</a>
+          <a href="https://www.caluniv.ac.in/" target="_blank" rel="noopener">Calcutta University</a>
+          <a href="https://www.bopter.gov.in/" target="_blank" rel="noopener">BOPT (ER)</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <h4>Quick Links</h4>
-        <a href="https://hazidesaratcollege.ac.in/pages/college-at-a-glance">About</a>
-        <a href="https://hazidesaratcollege.ac.in/pages/course">Courses</a>
-        <a href="https://hazidesaratcollege.ac.in/pages/faculty">Faculty</a>
-        <a href="https://hazidesaratcollege.ac.in/pages/gallery">Gallery</a>
-      </div>
-      <div class="footer-links">
-        <h4>Portals</h4>
-        <a href="https://hazidesaratcollege.ac.in/exam_online/">Exam Portal</a>
-        <a href="https://hazidesaratcollege.ac.in/grievance/">Grievance</a>
-        <a href="https://hazidesaratcollege.ac.in/eshikshak/">LMS</a>
-        <a href="https://hazidesaratcollege.ac.in/pages/nirf">NIRF</a>
-      </div>
-      <div class="footer-links">
-        <h4>Resources</h4>
-        <a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">UGC</a>
-        <a href="http://naac.gov.in/" target="_blank" rel="noopener">NAAC</a>
-        <a href="https://www.caluniv.ac.in/" target="_blank" rel="noopener">Calcutta University</a>
-        <a href="https://www.bopter.gov.in/" target="_blank" rel="noopener">BOPT (ER)</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
+      <div class="footer-bottom">
         <span>&copy; 2025 Sundarban Hazi Desarat College. All rights reserved.</span>
-        <span>Pathankhali, Gosaba, West Bengal 743611</span>
+        <span>Pathankhali, Gosaba, WB 743611</span>
       </div>
     </div>
   </footer>
