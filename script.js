@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   overlay.addEventListener('click', closeMobile);
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobile));
 
-  // SCROLL REVEAL - all reveal classes
+  // SCROLL REVEAL
   const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -48,35 +48,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.5 });
   secTitles.forEach(el => titleObs.observe(el));
 
-  // COUNTERS
+  // COUNTERS — with easing
   const statNums = document.querySelectorAll('.hs-num');
   let countersStarted = false;
-  const counterObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !countersStarted) {
-        countersStarted = true;
-        statNums.forEach(num => {
-          num.classList.add('counting');
-          const target = parseInt(num.getAttribute('data-count'));
-          const dur = 2000;
-          const startTime = performance.now();
-          function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
-          function animate(now) {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / dur, 1);
-            const easedProgress = easeOutExpo(progress);
-            num.textContent = Math.floor(easedProgress * target);
-            if (progress < 1) requestAnimationFrame(animate);
-            else { num.textContent = target; num.classList.remove('counting'); }
-          }
-          requestAnimationFrame(animate);
-        });
-        counterObs.unobserve(entry.target);
+
+  function startCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+    statNums.forEach(num => {
+      num.classList.add('counting');
+      const target = parseInt(num.getAttribute('data-count'));
+      const dur = 2000;
+      const startTime = performance.now();
+      function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / dur, 1);
+        const easedProgress = easeOutExpo(progress);
+        num.textContent = Math.floor(easedProgress * target);
+        if (progress < 1) requestAnimationFrame(animate);
+        else { num.textContent = target; num.classList.remove('counting'); }
       }
+      requestAnimationFrame(animate);
     });
-  }, { threshold: 0.5 });
+  }
+
   const statsBar = document.querySelector('.hero-stats');
-  if (statsBar) counterObs.observe(statsBar);
+  if (statsBar) {
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCounters();
+          counterObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    counterObs.observe(statsBar);
+
+    // Fallback: if stats bar is already visible on load, start after loader
+    const rect = statsBar.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setTimeout(startCounters, 2600);
+    }
+  }
 
   // ACTIVE NAV
   const sections = document.querySelectorAll('section[id]');
@@ -92,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 500));
   btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  // PARALLAX - subtle image movement on scroll
+  // PARALLAX — subtle scroll-driven image shift
   const parallaxItems = document.querySelectorAll('.parallax-wrap');
   function updateParallax() {
     parallaxItems.forEach(wrap => {
@@ -100,14 +114,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = wrap.getBoundingClientRect();
       const img = wrap.querySelector('.parallax-img');
       if (!img) return;
-      const offset = (rect.top - window.innerHeight / 2) * speed;
-      img.style.transform = `translateY(${offset}px) scale(1.1)`;
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (inView) {
+        const offset = (rect.top - window.innerHeight / 2) * speed;
+        img.style.transform = 'translateY(' + offset + 'px) scale(1.08)';
+      }
     });
   }
   window.addEventListener('scroll', () => requestAnimationFrame(updateParallax));
   updateParallax();
 
-  // TILT CARDS - subtle 3D tilt on mouse move
+  // TILT CARDS — 3D mouse follow on cards
   const tiltCards = document.querySelectorAll('.tilt-card');
   tiltCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -118,24 +135,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const centerY = rect.height / 2;
       const rotateX = ((y - centerY) / centerY) * -3;
       const rotateY = ((x - centerX) / centerX) * 3;
-      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      card.style.transform = 'perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-4px)';
     });
     card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+      card.style.transform = '';
     });
   });
 
-  // MAGNETIC BUTTONS - cursor follow effect
+  // MAGNETIC BUTTONS
   const magneticBtns = document.querySelectorAll('.btn-magnetic');
   magneticBtns.forEach(btn => {
     btn.addEventListener('mousemove', (e) => {
       const rect = btn.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+      btn.style.transform = 'translate(' + (x * 0.2) + 'px,' + (y * 0.2) + 'px)';
     });
     btn.addEventListener('mouseleave', () => {
-      btn.style.transform = 'translate(0,0)';
+      btn.style.transform = '';
     });
   });
 
